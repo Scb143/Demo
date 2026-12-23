@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NumPy Array Creation - Observation Materials</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+    .container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+    h3 {
+      color: #1a5276;
+      border-bottom: 2px solid #2980b9;
+      padding-bottom: 6px;
+      margin-top: 30px;
+    }
+    h4 {
+      color: #2c3e50;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    ol {
+      padding-left: 22px;
+      margin-bottom: 20px;
+    }
+    ol li {
+      margin-bottom: 6px;
+    }
+    pre {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.5;
+      margin: 10px 0 15px 0;
+    }
+    pre.output {
+      background-color: #f4f6f7;
+      color: #2c3e50;
+      border-left: 4px solid #2980b9;
+      font-size: 13.5px;
+    }
+    .label {
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+      color: #7f8c8d;
+      margin-top: 12px;
+      margin-bottom: 2px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h3 id="Observation-Materials">Observation Materials</h3>
+
+  <h4 id="Aim">Aim: To Know How To Create The NumPy Arrays In Different Ways</h4>
+
+  <h4 id="Procedure">Procedure</h4>
+  <ol>
+    <li>Install the <code>numpy</code> library.</li>
+    <li>Check the version of NumPy; if a version is displayed then it is installed, otherwise not.</li>
+    <li>After successful verification, import NumPy as <code>np</code>.</li>
+    <li>Start using methods like <code>array</code>, <code>asarray</code>, <code>asanyarray</code>, <code>ascontiguousarray</code>, <code>asmatrix</code>, <code>frombuffer</code>, <code>fromiter</code>, <code>fromfunction</code>, <code>fromstring</code>, <code>loadtxt</code>, and <code>fromfile</code>.</li>
+    <li>Start using methods like <code>eye</code>, <code>identity</code>, <code>empty</code>, <code>empty_like</code>, <code>ones</code>, <code>ones_like</code>, <code>zeros</code>, <code>zeros_like</code>, <code>full</code>, and <code>full_like</code>.</li>
+    <li>Start experimenting with methods like <code>mat</code>, <code>bmat</code>, <code>tri</code>, <code>tril</code>, <code>triu</code>, and <code>vander</code>.</li>
+    <li>Start working with <code>linspace</code>, <code>arange</code>, <code>logspace</code>, and <code>geomspace</code>.</li>
+  </ol>
+
+  <h4 id="Installing-Numpy-Array">Installing NumPy Array</h4>
+  <span class="label">Code</span>
+  <pre><code>!pip install numpy</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Requirement already satisfied: numpy in C:\Users\rohit\AppData\Local\Programs\Python\Python312\Lib\site-packages (2.5.1)
+
+[notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[notice] To update, run: python.exe -m pip install --upgrade pip</code></pre>
+
+  <span class="label">Code</span>
+  <pre><code>import numpy as np
+print(np.__version__)  # numpy library already present</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>2.5.1</code></pre>
+
+  <h4 id="Creating-Data">Creating Data To Convert It Into Arrays</h4>
+  <span class="label">Code</span>
+  <pre><code>list_1d = [1, 2, 3, 4, 5, 6]
+
+list_2d = [
+    [1, 2, 3, 4, 5, 6],
+    [7, 8, 9, 10, 11, 12]
+]
+
+list_3d = [
+    [
+        [1, 2, 3, 4, 5, 6],
+        [7, 8, 9, 10, 11, 12]
+    ],
+    [
+        [1, 2, 3, 4, 5, 6],
+        [7, 8, 9, 10, 11, 12]
+    ]
+]</code></pre>
+
+  <h3 id="CONVERTING-DATA-INTO-ARRAYS">CONVERTING DATA INTO ARRAYS</h3>
+
+  <h4 id="CREATING-1D-ARRAY">Creating 1D Array</h4>
+  <span class="label">Code</span>
+  <pre><code>array_1d = np.array(list_1d)
+asarray_1d = np.asarray(list_1d)
+asanyarray_1d = np.asanyarray(list_1d)
+ascontigiousarray_1d = np.ascontiguousarray(list_1d)
+as_matrix_1d = np.asmatrix(list_1d)
+
+array_dict = {
+    "Array": array_1d,
+    "As Array": asarray_1d,
+    "As Any Array": asanyarray_1d,
+    "As Contigious Array": ascontigiousarray_1d,
+    "As Matrix": as_matrix_1d
+}
+
+for i, j in array_dict.items():
+    print(i, j)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Array [1 2 3 4 5 6]
+As Array [1 2 3 4 5 6]
+As Any Array [1 2 3 4 5 6]
+As Contigious Array [1 2 3 4 5 6]
+As Matrix [[1 2 3 4 5 6]]</code></pre>
+
+  <h4 id="CREATING-2D-ARRAY">Creating 2D Array</h4>
+  <span class="label">Code</span>
+  <pre><code>array_2d = np.array(list_2d)
+asarray_2d = np.asarray(list_2d)
+asanyarray_2d = np.asanyarray(list_2d)
+ascontigiousarray_2d = np.ascontiguousarray(list_2d)
+as_matrix_2d = np.asmatrix(list_2d)
+
+array_dict = {
+    "Array": array_2d,
+    "As Array": asarray_2d,
+    "As Any Array": asanyarray_2d,
+    "As Contigious Array": ascontigiousarray_2d,
+    "As Matrix": as_matrix_2d
+}
+
+for i, j in array_dict.items():
+    print(i, j)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Array [[ 1  2  3  4  5  6]
+       [ 7  8  9 10 11 12]]
+As Array [[ 1  2  3  4  5  6]
+          [ 7  8  9 10 11 12]]
+As Any Array [[ 1  2  3  4  5  6]
+              [ 7  8  9 10 11 12]]
+As Contigious Array [[ 1  2  3  4  5  6]
+                     [ 7  8  9 10 11 12]]
+As Matrix [[ 1  2  3  4  5  6]
+           [ 7  8  9 10 11 12]]</code></pre>
+
+  <h4 id="CREATING-3D-ARRAY">Creating 3D Array</h4>
+  <span class="label">Code</span>
+  <pre><code>array_3d = np.array(list_3d)
+asarray_3d = np.asarray(list_3d)
+asanyarray_3d = np.asanyarray(list_3d)
+ascontigiousarray_3d = np.ascontiguousarray(list_3d)
+
+array_dict = {
+    "Array": array_3d,
+    "As Array": asarray_3d,
+    "As Any Array": asanyarray_3d,
+    "As Contigious Array": ascontigiousarray_3d
+}
+
+for i, j in array_dict.items():
+    print(i, j)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Array [[[ 1  2  3  4  5  6]
+        [ 7  8  9 10 11 12]]
+       [[ 1  2  3  4  5  6]
+        [ 7  8  9 10 11 12]]]
+
+As Array [[[ 1  2  3  4  5  6]
+           [ 7  8  9 10 11 12]]
+          [[ 1  2  3  4  5  6]
+           [ 7  8  9 10 11 12]]]
+
+As Any Array [[[ 1  2  3  4  5  6]
+               [ 7  8  9 10 11 12]]
+              [[ 1  2  3  4  5  6]
+               [ 7  8  9 10 11 12]]]
+
+As Contigious Array [[[ 1  2  3  4  5  6]
+                      [ 7  8  9 10 11 12]]
+                     [[ 1  2  3  4  5  6]
+                      [ 7  8  9 10 11 12]]]</code></pre>
+
+  <h3 id="CREATING-ARRAY-WITH-VALUES">CREATING ARRAY WITH VALUES</h3>
+  <span class="label">Code</span>
+  <pre><code>eye_matrix = np.eye(2, 3)
+identity_matrix = np.identity(3)
+ones_matrix = np.ones((2, 3))
+ones_like_matrix = np.ones_like(array_1d)
+zeros_matrix = np.zeros((3, 3))
+zeros_like_matrix = np.zeros_like(array_1d)
+full_array = np.full((3, 3), 1)
+full_like_matrix = np.full_like(array_1d, 8)
+
+array_values = {
+    "Eye Matrix": eye_matrix,
+    "Identity Matrix": identity_matrix,
+    "Ones Matrix": ones_matrix,
+    "Ones Like Matrix": ones_like_matrix,
+    "Zeros Matrix": zeros_matrix,
+    "Zeros Like Matrix": zeros_like_matrix,
+    "Full Array Matrix": full_array,
+    "Full Like Matrix": full_like_matrix
+}
+
+for i, j in array_values.items():
+    print(i, j)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Eye Matrix
+[[1. 0. 0.]
+ [0. 1. 0.]]
+
+Identity Matrix
+[[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+
+Ones Matrix
+[[1. 1. 1.]
+ [1. 1. 1.]]
+
+Ones Like Matrix
+[1 1 1 1 1 1]
+
+Zeros Matrix
+[[0. 0. 0.]
+ [0. 0. 0.]
+ [0. 0. 0.]]
+
+Zeros Like Matrix
+[0 0 0 0 0 0]
+
+Full Array Matrix
+[[1 1 1]
+ [1 1 1]
+ [1 1 1]]
+
+Full Like Matrix
+[8 8 8 8 8 8]</code></pre>
+
+  <h3 id="CREATING-ARRAY-WITH-EVENLY-ARRANGED-SPACES">CREATING ARRAY WITH EVENLY ARRANGED SPACES</h3>
+  <span class="label">Code</span>
+  <pre><code>arranged_matrix = np.arange(1, 10, 1)
+linspace_matrix = np.linspace(1, 10, 2)
+logspace_matrix = np.logspace(1, 10, 2)
+geomspace_matrix = np.geomspace(1, 10, 1)
+
+evenly_spaced_dict = {
+    "aranged matrix": arranged_matrix,
+    "linspace matrix": linspace_matrix,
+    "logspace matrix": logspace_matrix,
+    "geomspace matrix": geomspace_matrix
+}
+
+for i, j in evenly_spaced_dict.items():
+    print(i, j)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>aranged matrix [1 2 3 4 5 6 7 8 9]
+linspace matrix [ 1. 10.]
+logspace matrix [1.e+01 1.e+10]
+geomspace matrix [1.]</code></pre>
+
+  <h3 id="CREATING-MATRICES">CREATING MATRICES</h3>
+  <span class="label">Code</span>
+  <pre><code>import numpy as np
+
+matrix = np.matrix([[3, 3], [3, 3]])
+bmatrix = np.bmat(matrix)
+triangular_matrix = np.tri(3, 5)
+ltri_matrix = np.tril(matrix)
+utri_matrix = np.triu(matrix)
+vander_mode = np.vander([3, 5])
+
+print("Matrix:\n", matrix)
+print("Block Matrix:\n", bmatrix)
+print("Triangular Matrix:\n", triangular_matrix)
+print("Lower Triangular Matrix:\n", ltri_matrix)
+print("Upper Triangular Matrix:\n", utri_matrix)
+print("Vandermonde Matrix:\n", vander_mode)</code></pre>
+  <span class="label">Output</span>
+  <pre class="output"><code>Matrix:
+ [[3 3]
+  [3 3]]
+
+Block Matrix:
+ [[3 3]
+  [3 3]]
+
+Triangular Matrix:
+ [[1. 0. 0. 0. 0.]
+  [1. 1. 0. 0. 0.]
+  [1. 1. 1. 0. 0.]]
+
+Lower Triangular Matrix:
+ [[3 0]
+  [3 3]]
+
+Upper Triangular Matrix:
+ [[3 3]
+  [0 3]]
+
+Vandermonde Matrix:
+ [[3 1]
+  [5 1]]</code></pre>
+
+</div>
+
+</body>
+</html>
